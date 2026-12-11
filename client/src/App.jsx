@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from './api.js';
-import { todayString } from './format.js';
+import { todayString, downloadCsv } from './format.js';
 import ApplicationForm from './components/ApplicationForm.jsx';
 import ApplicationList from './components/ApplicationList.jsx';
 import Filters from './components/Filters.jsx';
@@ -72,6 +72,7 @@ export default function App() {
       <header className="top">
         <h1>NextStep</h1>
         <button className="primary" onClick={() => setEditing({})}>Add application</button>
+        <button onClick={() => downloadCsv(applications)}>Download CSV</button>
       </header>
 
       {error && (

@@ -33,3 +33,38 @@ export function describeAction({ type, days }, status) {
       return { label: `Quiet for ${plural(days, 'day')}`, task: 'Send a follow-up' };
   }
 }
+
+function escapeCsv(value) {
+  if (value == null) return '';
+  const string = String(value);
+  if (string.includes(',') || string.includes('"') || string.includes('\n')) {
+    return `"${string.replace(/"/g, '""')}"`;
+  }
+  return string;
+}
+
+export function applicationsToCsv(applications) {
+  const headers = ['Company', 'Role', 'Status', 'Stipend', 'Link', 'Deadline', 'Last Activity', 'Notes'];
+  const rows = applications.map((app) => [
+    escapeCsv(app.company),
+    escapeCsv(app.role),
+    escapeCsv(app.status),
+    escapeCsv(app.stipend),
+    escapeCsv(app.link),
+    escapeCsv(app.deadline),
+    escapeCsv(app.lastActivity),
+    escapeCsv(app.notes),
+  ]);
+  return [headers, ...rows].map((row) => row.join(',')).join('\n');
+}
+
+export function downloadCsv(applications, filename = 'applications.csv') {
+  const csv = applicationsToCsv(applications);
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
