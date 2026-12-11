@@ -19,6 +19,7 @@ All companies in the screenshots are made up.
   - an application with no news for 7 days, which needs a follow-up
 - Add, edit and delete applications, or change the status straight from the list
 - Filter by status, and search by company or role
+- Download the list you are looking at as a CSV file that opens in Excel
 - The server checks every field, and the form shows each error beside its field
 - Works on phones and with a keyboard
 
@@ -87,7 +88,7 @@ npm test
 
 12 tests cover the date rules and the API, including wrong input, searching with special characters, and unknown ids. They use a separate `nextstep_test` database and refuse to run on any other.
 
-Adding, editing, following up, searching, filtering and deleting were also checked in the browser with Claude Code, on desktop and phone sizes.
+Adding, editing, following up, searching, filtering, deleting and the CSV download were also checked in the browser with Claude Code, on desktop and phone sizes.
 
 ## Known limitations
 
@@ -108,3 +109,4 @@ I ran these in the Code0 VS Code extension (CodeZero), on a free OpenRouter mode
 |---|---|---|---|
 | Trace the "I followed up" button from the click to the database | Named each file and function in order, from `TodayPanel.jsx` to `application.save()` | Claude Code compared every step with the source | The path was right. It gave the wrong line for `todayString` (3 instead of 11) and left out the `refresh()` that reloads the list after saving. A second question to Code0 gave both correctly. |
 | Decide what to do about the status list being in both client and server | Compared four options and recommended one shared file | Claude Code worked out where its example imports would point | The idea is sound, but its example imports point to two different folders (`client/src/shared` and `server/shared`), so they would not work as written. No code was changed. |
+| Add the "Download CSV" button | Wrote the feature in `App.jsx` and `format.js`, with correct quoting for commas, quotes and line breaks | Claude Code clicked the button in the browser, with and without a filter, using a company name with commas, quotes and Tamil text | It worked, with four gaps, which Claude Code then fixed: the buttons overflowed on phones and sat in the wrong place on wide screens, the file had no marker telling Excel it is UTF-8, text starting with `=` could run as a formula, and the button was active with an empty list. Code0's version and the fixes are separate commits. |

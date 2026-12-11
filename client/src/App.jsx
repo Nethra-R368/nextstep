@@ -71,8 +71,10 @@ export default function App() {
     <div className="page">
       <header className="top">
         <h1>NextStep</h1>
-        <button className="primary" onClick={() => setEditing({})}>Add application</button>
-        <button onClick={() => downloadCsv(applications)}>Download CSV</button>
+        <div className="top-actions">
+          <button onClick={() => downloadCsv(applications)} disabled={applications.length === 0}>Download CSV</button>
+          <button className="primary" onClick={() => setEditing({})}>Add application</button>
+        </div>
       </header>
 
       {error && (

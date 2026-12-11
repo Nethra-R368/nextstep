@@ -36,11 +36,10 @@ export function describeAction({ type, days }, status) {
 
 function escapeCsv(value) {
   if (value == null) return '';
-  const string = String(value);
-  if (string.includes(',') || string.includes('"') || string.includes('\n')) {
-    return `"${string.replace(/"/g, '""')}"`;
-  }
-  return string;
+  let string = String(value);
+  // Excel runs text that starts with these as a formula. A leading ' keeps it as text.
+  if (/^[=+\-@\t\r]/.test(string)) string = `'${string}`;
+  return /[",\r\n]/.test(string) ? `"${string.replace(/"/g, '""')}"` : string;
 }
 
 export function applicationsToCsv(applications) {
@@ -60,7 +59,8 @@ export function applicationsToCsv(applications) {
 
 export function downloadCsv(applications, filename = 'applications.csv') {
   const csv = applicationsToCsv(applications);
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  // The \uFEFF mark tells Excel the file is UTF-8, so ₹ and Indian languages show correctly.
+  const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
