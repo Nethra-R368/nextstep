@@ -87,23 +87,24 @@ npm test
 
 12 tests cover the date rules and the API, including wrong input, searching with special characters, and unknown ids. They use a separate `nextstep_test` database and refuse to run on any other.
 
-I also checked adding, editing, following up, searching, filtering and deleting in the browser, on desktop and phone sizes.
+Adding, editing, following up, searching, filtering and deleting were also checked in the browser with Claude Code, on desktop and phone sizes.
 
 ## Known limitations
 
 - There are no user accounts, so it is meant to run on your own computer.
 - The list loads everything at once. Hundreds are fine, but thousands would need pages.
 - Reminders only show in the app. It does not send emails.
-- The React screens were checked by hand and have no automatic tests.
+- The React screens were checked in a browser and have no automatic tests.
 
 ## AI development experience
 
 The first version was built with Claude Code, Anthropic's coding assistant.
 
-<!-- TODO Nethra: do these with Code0, then replace this comment and fill in the table truthfully. -->
-
 ### Where I used Code0
 
-| Task | How Code0 helped | What I checked myself | Result |
+I ran these in the Code0 VS Code extension (CodeZero), on a free OpenRouter model. I used Claude Code to compare its answers with the source files.
+
+| Task | How Code0 helped | How the answer was checked | Result |
 |---|---|---|---|
-| | | | |
+| Trace the "I followed up" button from the click to the database | Named each file and function in order, from `TodayPanel.jsx` to `application.save()` | Claude Code compared every step with the source | The path was right. It gave the wrong line for `todayString` (3 instead of 11) and left out the `refresh()` that reloads the list after saving. A second question to Code0 gave both correctly. |
+| Decide what to do about the status list being in both client and server | Compared four options and recommended one shared file | Claude Code worked out where its example imports would point | The idea is sound, but its example imports point to two different folders (`client/src/shared` and `server/shared`), so they would not work as written. No code was changed. |
